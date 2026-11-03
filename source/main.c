@@ -10,6 +10,7 @@
  * driving resume()/setViewport()/render()/touch()/pause()/release().
  */
 
+#include "saltynx.h"
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -319,6 +320,8 @@ static void watchdog_thread(void *arg) {
 #endif
 
 int main(void) {
+  saltynx_start();
+  atexit(saltynx_stop);
   cpu_boost(1);
 
   const int config_rc = read_config(CONFIG_NAME);
