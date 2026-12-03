@@ -9,10 +9,8 @@
 #ifndef __CONFIG_H__
 #define __CONFIG_H__
 
-// newlib heap cap; the engine's allocations (textures, decoded assets) all
-// come from here via the malloc import, the rest of the address space backs
-// the .so load zone (see __libnx_initheap in main.c)
-#define MEMORY_MB 512
+// the .so load zone; the rest of the heap is the newlib heap (see __libnx_initheap)
+#define SO_ZONE_MB 64
 
 // FF4: The After Years (com.square_enix.android_googleplay.FF4AY_GP, v1.0.13)
 // ships the Cuore engine as libff4a.so. Unlike CTW there is no C++ runtime
